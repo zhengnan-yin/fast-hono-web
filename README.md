@@ -1,4 +1,4 @@
-# df-hono-generator
+# fast-hono-web
 
 一个开箱即用的 `Hono + TypeScript + Zod OpenAPI` 服务端脚手架生成器。
 
@@ -34,32 +34,32 @@
 
 | 命令 | 最终启用模块 | 会新增的核心模块 |
 | --- | --- | --- |
-| `npx df-hono-generator my-app` | `sqlite + oss + redis` | `src/db/*`、`src/routes/auth/*`、`src/routes/oss/*`、`src/utils/redis.cache.ts`、`docker-compose.yml` |
-| `npx df-hono-generator my-app --clean` | 无 | 仅保留基础框架，不包含 `db/auth/oss/redis` 相关模块 |
-| `npx df-hono-generator my-app --sqlite` | `sqlite` | `src/db/*`、`src/routes/auth/*`、`src/utils/passwordAuth.ts`、`src/utils/jwt.ts`、`drizzle.config.ts`、`seed` 脚本 |
-| `npx df-hono-generator my-app --oss` | `sqlite + oss` | 在 `sqlite` 基础上再增加 `src/routes/oss/*` |
-| `npx df-hono-generator my-app --redis` | `sqlite + redis` | 在 `sqlite` 基础上再增加 `src/utils/redis.cache.ts`、`docker-compose.yml` |
-| `npx df-hono-generator my-app --oss --redis` | `sqlite + oss + redis` | 同时包含 `sqlite`、`oss`、`redis` 全部模块 |
-| `npx df-hono-generator my-app --all` | `sqlite + oss + redis` | 同上（全部可选模块） |
+| `npx fast-hono-web my-app` | `sqlite + oss + redis` | `src/db/*`、`src/routes/auth/*`、`src/routes/oss/*`、`src/utils/redis.cache.ts`、`docker-compose.yml` |
+| `npx fast-hono-web my-app --clean` | 无 | 仅保留基础框架，不包含 `db/auth/oss/redis` 相关模块 |
+| `npx fast-hono-web my-app --sqlite` | `sqlite` | `src/db/*`、`src/routes/auth/*`、`src/utils/passwordAuth.ts`、`src/utils/jwt.ts`、`drizzle.config.ts`、`seed` 脚本 |
+| `npx fast-hono-web my-app --oss` | `sqlite + oss` | 在 `sqlite` 基础上再增加 `src/routes/oss/*` |
+| `npx fast-hono-web my-app --redis` | `sqlite + redis` | 在 `sqlite` 基础上再增加 `src/utils/redis.cache.ts`、`docker-compose.yml` |
+| `npx fast-hono-web my-app --oss --redis` | `sqlite + oss + redis` | 同时包含 `sqlite`、`oss`、`redis` 全部模块 |
+| `npx fast-hono-web my-app --all` | `sqlite + oss + redis` | 同上（全部可选模块） |
 
 ## 快速开发流程
 
 ### 1) 创建项目
 
 ```bash
-npx df-hono-generator my-hono-app
+npx fast-hono-web my-hono-app
 cd my-hono-app
 ```
 
 按功能裁剪创建（示例）：
 
 ```bash
-npx df-hono-generator my-app
-npx df-hono-generator my-app --clean
-npx df-hono-generator my-app --oss --sqlite --redis
-npx df-hono-generator my-app --all
-npx df-hono-generator my-app --oss
-npx df-hono-generator my-app --oss --redis
+npx fast-hono-web my-app
+npx fast-hono-web my-app --clean
+npx fast-hono-web my-app --oss --sqlite --redis
+npx fast-hono-web my-app --all
+npx fast-hono-web my-app --oss
+npx fast-hono-web my-app --oss --redis
 ```
 
 说明：
@@ -154,7 +154,7 @@ pnpm run gen:route admin-web/category /admin/category
 ## 命令行参数
 
 ```bash
-df-hono-generator [project-name] [options]
+fast-hono-web [project-name] [options]
 ```
 
 - 不传 `project-name` 时，默认目录名为 `my-hono-app`

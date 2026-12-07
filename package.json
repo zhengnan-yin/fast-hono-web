@@ -1,8 +1,8 @@
 {
-  "name": "df-hono-generator",
+  "name": "fast-hono-web",
   "type": "module",
   "version": "v1.1.2",
   "license": "MIT",
-  "bin": { "df-hono-generator": "bin/create.cjs" },
+  "bin": { "fast-hono-web": "bin/create.cjs" },
   "files": ["bin", "template"]
 }
